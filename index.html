@@ -502,6 +502,17 @@ function downloadFile(id){
   const a=document.createElement("a");a.href=item.fileData;a.download=item.fileName||"file";a.click();
 }
 loadData();
+setInterval(async () => {
+  try {
+    const r = await fetch('/api/items').then(r => r.json());
+    if (r && r.value) {
+      const fresh = JSON.parse(r.value);
+      const currentIds = state.items.map(i => i.id).join();
+      const freshIds = fresh.map(i => i.id).join();
+      if (currentIds !== freshIds) { state.items = fresh; renderStatRow(); renderContent(); }
+    }
+  } catch(e) {}
+}, 5000);
 </script>
 </body>
 </html>
