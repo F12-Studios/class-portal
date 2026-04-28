@@ -1,0 +1,507 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg0:#0f0f11;--bg1:#141416;--bg2:#1a1a1e;--bg3:#202025;--bg4:#28282e;
+  --border:rgba(255,255,255,0.06);--border2:rgba(255,255,255,0.1);--border3:rgba(255,255,255,0.15);
+  --t1:#ebebef;--t2:#8888a0;--t3:#555568;--t4:#333344;
+  --accent:#5a6cf0;--accent-dim:rgba(90,108,240,0.12);--accent-border:rgba(90,108,240,0.3);
+  --sidebar:212px;--topbar:56px;
+  --red:rgba(239,68,68,0.12);--red-b:rgba(239,68,68,0.25);--red-t:#f87171;
+  --amber:rgba(245,158,11,0.12);--amber-b:rgba(245,158,11,0.25);--amber-t:#fbbf24;
+  --blue:rgba(59,130,246,0.12);--blue-b:rgba(59,130,246,0.25);--blue-t:#60a5fa;
+  --green:rgba(34,197,94,0.12);--green-b:rgba(34,197,94,0.25);--green-t:#4ade80;
+}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg0);color:var(--t1);min-height:100vh}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+svg{display:block;flex-shrink:0}
+
+/* TOPBAR */
+.topbar{height:var(--topbar);background:var(--bg1);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 1.25rem 0 0;position:sticky;top:0;z-index:50;gap:12px}
+.logo{width:var(--sidebar);min-width:var(--sidebar);padding:0 1.25rem;display:flex;align-items:center;gap:9px;border-right:1px solid var(--border)}
+.logo-mark{width:28px;height:28px;border-radius:7px;background:var(--accent);display:flex;align-items:center;justify-content:center}
+.logo-text{font-size:14px;font-weight:600;color:var(--t1);letter-spacing:-0.01em}
+.search-wrap{flex:1;max-width:380px;position:relative}
+.search-icon-wrap{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--t3)}
+.search-box{width:100%;background:var(--bg2);border:1px solid var(--border2);border-radius:8px;padding:7px 12px 7px 34px;font-size:13px;color:var(--t1);outline:none;font-family:inherit;transition:border-color .2s}
+.search-box::placeholder{color:var(--t3)}
+.search-box:focus{border-color:rgba(90,108,240,0.4)}
+.topbar-right{margin-left:auto;display:flex;align-items:center;gap:8px}
+.icon-btn{width:34px;height:34px;border-radius:7px;background:transparent;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--t2);transition:all .15s}
+.icon-btn:hover{background:var(--bg3);color:var(--t1);border-color:var(--border2)}
+.user-chip{display:flex;align-items:center;gap:8px;padding:4px 10px 4px 4px;background:var(--bg2);border:1px solid var(--border2);border-radius:7px;cursor:pointer;transition:all .15s}
+.user-chip:hover{background:var(--bg3)}
+.avatar{width:26px;height:26px;border-radius:5px;background:var(--accent);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff}
+.user-label{font-size:12px;font-weight:500;color:var(--t1)}
+.teacher-tag{font-size:10px;font-weight:600;padding:3px 9px;border-radius:5px;background:var(--accent-dim);color:var(--accent);letter-spacing:0.04em;border:1px solid var(--accent-border)}
+
+/* LAYOUT */
+.layout{display:flex;min-height:calc(100vh - var(--topbar))}
+
+/* SIDEBAR */
+.sidebar{width:var(--sidebar);min-width:var(--sidebar);background:var(--bg1);border-right:1px solid var(--border);padding:1rem 0.6rem;display:flex;flex-direction:column;gap:2px;position:sticky;top:var(--topbar);height:calc(100vh - var(--topbar))}
+.nav-section-label{font-size:10px;font-weight:600;letter-spacing:0.09em;color:var(--t4);text-transform:uppercase;padding:6px 10px 4px}
+.nav-item{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:7px;cursor:pointer;font-size:13px;font-weight:500;color:var(--t2);transition:all .12s;border:1px solid transparent}
+.nav-item:hover{background:var(--bg3);color:var(--t1)}
+.nav-item.active{background:var(--accent-dim);color:var(--t1);border-color:var(--accent-border)}
+.nav-item.active svg{color:var(--accent)}
+.nav-sep{height:1px;background:var(--border);margin:6px 0}
+.nav-spacer{flex:1}
+.nav-item.danger{color:var(--t3)}
+.nav-item.danger:hover{background:rgba(239,68,68,0.08);color:var(--red-t);border-color:var(--red-b)}
+
+/* MAIN */
+.main{flex:1;padding:1.5rem 1.75rem 3rem;overflow-y:auto;min-width:0;max-height:calc(100vh - var(--topbar))}
+
+/* STAT CARDS */
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:1.75rem}
+.stat-card{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:1rem 1.1rem;cursor:pointer;transition:all .15s;display:flex;align-items:center;gap:12px}
+.stat-card:hover{border-color:var(--border2);background:var(--bg3)}
+.stat-card.active-filter{border-color:var(--accent-border);background:var(--accent-dim)}
+.stat-icon{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.stat-icon.notice{background:var(--amber);color:var(--amber-t)}
+.stat-icon.material{background:var(--blue);color:var(--blue-t)}
+.stat-icon.pdf{background:var(--red);color:var(--red-t)}
+.stat-info{}
+.stat-num{font-size:18px;font-weight:700;color:var(--t1);line-height:1}
+.stat-label{font-size:11px;color:var(--t2);margin-top:3px}
+
+/* TEACHER PANEL */
+.teacher-panel{background:var(--bg2);border:1px solid var(--border2);border-radius:10px;padding:1.25rem;margin-bottom:1.75rem}
+.panel-header{display:flex;align-items:center;gap:10px;margin-bottom:1.1rem}
+.panel-title{font-size:13px;font-weight:600;color:var(--t1)}
+.panel-badge{font-size:10px;padding:2px 8px;border-radius:4px;background:var(--accent-dim);color:var(--accent);font-weight:600;border:1px solid var(--accent-border)}
+.type-pills{display:flex;gap:5px;margin-bottom:1rem}
+.pill{padding:5px 12px;border-radius:6px;font-size:12px;font-weight:500;cursor:pointer;border:1px solid var(--border2);color:var(--t2);background:transparent;font-family:inherit;transition:all .12s;display:flex;align-items:center;gap:5px}
+.pill:hover{background:var(--bg3);color:var(--t1)}
+.pill.active.notice{background:var(--amber);border-color:var(--amber-b);color:var(--amber-t)}
+.pill.active.material{background:var(--blue);border-color:var(--blue-b);color:var(--blue-t)}
+.pill.active.pdf{background:var(--red);border-color:var(--red-b);color:var(--red-t)}
+.form-row{display:flex;gap:8px;margin-bottom:8px}
+.inp{flex:1;background:var(--bg1);border:1px solid var(--border2);border-radius:7px;padding:8px 11px;font-size:13px;color:var(--t1);outline:none;font-family:inherit;transition:border-color .15s}
+.inp::placeholder{color:var(--t3)}
+.inp:focus{border-color:rgba(90,108,240,0.4)}
+.file-drop{border:1px dashed var(--border2);border-radius:8px;padding:14px;text-align:center;cursor:pointer;transition:all .15s;background:var(--bg1);margin-bottom:8px}
+.file-drop:hover{border-color:rgba(90,108,240,0.35);background:var(--accent-dim)}
+.file-drop input{display:none}
+.file-drop-text{font-size:12px;color:var(--t3);display:flex;align-items:center;justify-content:center;gap:7px}
+.file-chosen-name{font-size:12px;color:var(--accent);font-weight:500}
+.btn-row{display:flex;gap:7px}
+.btn{padding:7px 16px;border-radius:7px;font-size:12px;font-weight:600;cursor:pointer;border:1px solid transparent;transition:all .12s;font-family:inherit;display:flex;align-items:center;gap:6px}
+.btn-primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn-primary:hover{background:#4a5ce0}
+.btn-ghost{background:transparent;color:var(--t2);border-color:var(--border2)}
+.btn-ghost:hover{background:var(--bg3);color:var(--t1)}
+.btn:disabled{opacity:0.4;cursor:not-allowed}
+
+/* SECTION LABEL */
+.sec-label{display:flex;align-items:center;gap:10px;margin-bottom:.9rem;margin-top:1.5rem}
+.sec-label-text{font-size:11px;font-weight:700;letter-spacing:0.09em;text-transform:uppercase;color:var(--t3)}
+.sec-label-line{flex:1;height:1px;background:var(--border)}
+.sec-count{font-size:11px;color:var(--t3)}
+
+/* CARDS */
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:10px;overflow:hidden;transition:all .15s}
+.card:hover{border-color:var(--border2);background:var(--bg3)}
+.card-thumb{height:90px;display:flex;align-items:center;justify-content:center;position:relative;border-bottom:1px solid var(--border)}
+.card-thumb.notice-t{background:var(--amber)}
+.card-thumb.material-t{background:var(--blue)}
+.card-thumb.pdf-t{background:var(--red)}
+.thumb-icon-wrap{opacity:0.7}
+.thumb-badge{position:absolute;top:8px;left:8px;font-size:9px;font-weight:700;padding:2px 7px;border-radius:4px;letter-spacing:0.06em;text-transform:uppercase}
+.badge-notice{background:var(--amber-b);color:var(--amber-t)}
+.badge-material{background:var(--blue-b);color:var(--blue-t)}
+.badge-pdf{background:var(--red-b);color:var(--red-t)}
+.card-body{padding:.85rem .95rem}
+.card-title{font-size:13px;font-weight:600;color:var(--t1);margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card-desc{font-size:11px;color:var(--t2);line-height:1.5;margin-bottom:8px;min-height:16px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card-footer{display:flex;align-items:center;justify-content:space-between}
+.card-date{font-size:10px;color:var(--t3)}
+.card-actions{display:flex;gap:5px}
+.dl-btn{font-size:11px;font-weight:600;color:var(--accent);cursor:pointer;padding:3px 8px;border-radius:5px;background:var(--accent-dim);border:1px solid var(--accent-border);font-family:inherit;transition:all .12s;display:flex;align-items:center;gap:4px}
+.dl-btn:hover{background:rgba(90,108,240,0.2)}
+.del-btn{cursor:pointer;padding:3px 6px;border-radius:5px;background:rgba(239,68,68,0.08);border:1px solid var(--red-b);color:var(--red-t);font-family:inherit;transition:all .12s;display:flex;align-items:center}
+.del-btn:hover{background:rgba(239,68,68,0.15)}
+
+/* EMPTY */
+.empty-state{text-align:center;padding:3.5rem 1rem;color:var(--t3)}
+.empty-text{font-size:13px;margin-top:.75rem}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.6);display:flex;align-items:center;justify-content:center;z-index:100;padding:1rem}
+.modal{background:var(--bg2);border:1px solid var(--border2);border-radius:12px;padding:1.5rem;width:100%;max-width:360px}
+.modal-title{font-size:15px;font-weight:700;margin-bottom:4px;color:var(--t1)}
+.modal-sub{font-size:12px;color:var(--t2);margin-bottom:1.2rem}
+.modal-err{font-size:11px;color:var(--red-t);margin-top:5px}
+.modal-actions{display:flex;gap:7px;margin-top:12px}
+.modal-hint{font-size:10px;color:var(--t3);margin-top:12px;padding-top:12px;border-top:1px solid var(--border);line-height:1.6}
+.modal-hint b{color:var(--t2);font-weight:600}
+
+/* TOAST */
+.toast{position:fixed;bottom:1.25rem;right:1.25rem;background:var(--bg3);border:1px solid var(--border2);border-radius:8px;padding:9px 14px;font-size:12px;font-weight:500;color:var(--t1);z-index:200;transition:opacity .25s,transform .25s;display:flex;align-items:center;gap:8px}
+.toast.hidden{opacity:0;transform:translateY(6px);pointer-events:none}
+.toast-dot{width:5px;height:5px;border-radius:50%;background:var(--green-t);flex-shrink:0}
+
+/* LOGOUT ROW */
+.logout-row{margin-top:2rem;padding-top:1.25rem;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.logout-row span{font-size:12px;color:var(--t3)}
+.change-code-row{display:flex;gap:8px;margin-top:.75rem;align-items:flex-start;flex-wrap:wrap}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.fade-up{animation:fadeUp .2s ease forwards}
+</style>
+</head>
+<body>
+<h2 class="sr-only">Class portal — teacher and student materials hub</h2>
+
+<!-- SVG icon defs -->
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="ic-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M6.5 10.5C6.5 7.46 9 5 12 5s5.5 2.46 5.5 5.5V15l1.5 2H5L6.5 15V10.5z"/>
+    <path d="M10 19a2 2 0 0 0 4 0"/>
+  </symbol>
+  <symbol id="ic-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 12L5 10M5 10L12 3L19 10M5 10V20a1 1 0 001 1h4v-5h4v5h4a1 1 0 001-1V10M9 21V12"/>
+  </symbol>
+  <symbol id="ic-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 19.5A2.5 2.5 0 016.5 17H20"/>
+    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/>
+  </symbol>
+  <symbol id="ic-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+    <polyline points="14 2 14 8 20 8"/>
+    <line x1="9" y1="13" x2="15" y2="13"/>
+    <line x1="9" y1="17" x2="13" y2="17"/>
+  </symbol>
+  <symbol id="ic-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="5" y="11" width="14" height="11" rx="2"/>
+    <path d="M8 11V7a4 4 0 018 0v4"/>
+  </symbol>
+  <symbol id="ic-unlock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="5" y="11" width="14" height="11" rx="2"/>
+    <path d="M8 11V7a4 4 0 017.5-1.3"/>
+  </symbol>
+  <symbol id="ic-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="11" cy="11" r="7"/>
+    <line x1="16.65" y1="16.65" x2="21" y2="21"/>
+  </symbol>
+  <symbol id="ic-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/>
+    <circle cx="12" cy="7" r="4"/>
+  </symbol>
+  <symbol id="ic-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+    <polyline points="7 10 12 15 17 10"/>
+    <line x1="12" y1="15" x2="12" y2="3"/>
+  </symbol>
+  <symbol id="ic-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+    <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+  </symbol>
+  <symbol id="ic-upload" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="16 16 12 12 8 16"/>
+    <line x1="12" y1="12" x2="12" y2="21"/>
+    <path d="M20.39 18.39A5 5 0 0018 9h-1.26A8 8 0 103 16.3"/>
+  </symbol>
+  <symbol id="ic-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+    <rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
+  </symbol>
+  <symbol id="ic-announce" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M22 3L9.218 10.083"/><path d="M11.698 20.334L7 11l-4 2 4.719 10.501a1 1 0 001.79-.082z"/>
+    <path d="M22 3L22 17 9 11z"/>
+  </symbol>
+  <symbol id="ic-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 11-7.78 7.78 5.5 5.5 0 017.78-7.78L12 9l-3 3 1.5 1.5L12 12l2.39 2.39 2-2L21 7l-5 5"/>
+  </symbol>
+  <symbol id="ic-logout" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/>
+    <polyline points="16 17 21 12 16 7"/>
+    <line x1="21" y1="12" x2="9" y2="12"/>
+  </symbol>
+  <symbol id="ic-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+    <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+  </symbol>
+</svg>
+
+<div class="topbar">
+  <div class="logo">
+    <div class="logo-mark"><svg width="16" height="16"><use href="#ic-book" stroke="#fff"/></svg></div>
+    <span class="logo-text">ClassPortal</span>
+  </div>
+  <div class="search-wrap">
+    <div class="search-icon-wrap"><svg width="14" height="14"><use href="#ic-search"/></svg></div>
+    <input class="search-box" type="text" placeholder="Search materials and notices…" id="search-inp" oninput="handleSearch()">
+  </div>
+  <div class="topbar-right">
+    <div class="icon-btn" title="Notifications"><svg width="16" height="16"><use href="#ic-bell"/></svg></div>
+    <div class="user-chip" id="user-chip">
+      <div class="avatar" id="avatar-icon"><svg width="13" height="13"><use href="#ic-user" stroke="#fff"/></svg></div>
+      <span class="user-label" id="user-label">Student</span>
+    </div>
+    <div id="teacher-tag-wrap"></div>
+  </div>
+</div>
+
+<div class="layout">
+  <div class="sidebar">
+    <div class="nav-section-label">Browse</div>
+    <div class="nav-item active" onclick="filterSection('all')" id="nav-all">
+      <svg width="15" height="15"><use href="#ic-grid"/></svg> All
+    </div>
+    <div class="nav-item" onclick="filterSection('notice')" id="nav-notice">
+      <svg width="15" height="15"><use href="#ic-bell"/></svg> Notices
+    </div>
+    <div class="nav-item" onclick="filterSection('material')" id="nav-material">
+      <svg width="15" height="15"><use href="#ic-book"/></svg> Materials
+    </div>
+    <div class="nav-item" onclick="filterSection('pdf')" id="nav-pdf">
+      <svg width="15" height="15"><use href="#ic-file"/></svg> PDFs
+    </div>
+    <div class="nav-sep"></div>
+    <div class="nav-spacer"></div>
+    <div class="nav-item danger" onclick="toggleLogin()" id="teacher-nav-btn">
+      <svg width="15" height="15" id="lock-icon"><use href="#ic-lock"/></svg>
+      <span id="teacher-nav-label">Teacher Login</span>
+    </div>
+  </div>
+
+  <div class="main" id="main-content">
+    <div id="teacher-panel-wrap"></div>
+    <div id="stat-row-wrap"></div>
+    <div id="content-wrap"></div>
+    <div id="logout-wrap"></div>
+  </div>
+</div>
+
+<div id="modal-wrap"></div>
+<div class="toast hidden" id="toast"><div class="toast-dot"></div><span id="toast-msg"></span></div>
+
+<script>
+const DEFAULT_CODE="TEACH2024";
+let state={mode:"student",items:[],teacherCode:DEFAULT_CODE,loading:true,showLogin:false,showChangeCode:false,codeInput:"",loginError:"",newCode:"",newCodeError:"",uploadTitle:"",uploadDesc:"",uploadType:"notice",uploadFile:null,uploading:false,filter:"all",searchQ:""};
+
+function ic(id,size=16){return `<svg width="${size}" height="${size}"><use href="#ic-${id}"/></svg>`;}
+
+async function loadData(){
+  try{const r=await fetch('/api/config').then(r=>r.json());if(r&&r.value)state.teacherCode=r.value;}catch(e){}
+  try{const r=await fetch('/api/items').then(r=>r.json());if(r&&r.value)state.items=JSON.parse(r.value);}catch(e){}
+  state.loading=false;render();
+}
+async function saveItems(items){
+  state.items=items;
+  try{await fetch('/api/items',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({value:JSON.stringify(items)})});}catch(e){}
+}
+function fileToBase64(f){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(f);});}
+function toast(msg){const t=document.getElementById("toast");document.getElementById("toast-msg").textContent=msg;t.classList.remove("hidden");setTimeout(()=>t.classList.add("hidden"),2400);}
+function esc(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+
+function handleSearch(){state.searchQ=document.getElementById("search-inp").value.toLowerCase();renderContent();}
+function filterSection(s){
+  state.filter=s;
+  document.querySelectorAll(".nav-item").forEach(el=>el.classList.remove("active"));
+  const el=document.getElementById("nav-"+s);if(el)el.classList.add("active");
+  renderStatRow();renderContent();
+}
+
+function render(){renderTopbar();renderSidebar();renderTeacherPanel();renderStatRow();renderContent();renderLogout();renderModal();}
+
+function renderTopbar(){
+  const isT=state.mode==="teacher";
+  document.getElementById("avatar-icon").innerHTML=isT?ic("unlock",13):ic("user",13);
+  document.getElementById("user-label").textContent=isT?"Teacher":"Student";
+  document.getElementById("teacher-tag-wrap").innerHTML=isT?`<div class="teacher-tag">TEACHER</div>`:"";
+}
+function renderSidebar(){
+  const isT=state.mode==="teacher";
+  const btn=document.getElementById("teacher-nav-btn");
+  document.getElementById("lock-icon").innerHTML=`<use href="#ic-${isT?"unlock":"lock"}"/>`;
+  document.getElementById("teacher-nav-label").textContent=isT?"Exit Teacher Mode":"Teacher Login";
+  btn.className=isT?"nav-item danger":"nav-item danger";
+}
+
+function renderStatRow(){
+  const n=state.items.filter(i=>i.type==="notice").length;
+  const m=state.items.filter(i=>i.type==="material").length;
+  const p=state.items.filter(i=>i.type==="pdf").length;
+  const f=state.filter;
+  document.getElementById("stat-row-wrap").innerHTML=`
+    <div class="stat-row">
+      <div class="stat-card ${f==="notice"?"active-filter":""} fade-up" onclick="filterSection('notice')" style="animation-delay:0s">
+        <div class="stat-icon notice">${ic("bell",16)}</div>
+        <div class="stat-info"><div class="stat-num">${n}</div><div class="stat-label">Notices</div></div>
+      </div>
+      <div class="stat-card ${f==="material"?"active-filter":""} fade-up" onclick="filterSection('material')" style="animation-delay:.04s">
+        <div class="stat-icon material">${ic("book",16)}</div>
+        <div class="stat-info"><div class="stat-num">${m}</div><div class="stat-label">Materials</div></div>
+      </div>
+      <div class="stat-card ${f==="pdf"?"active-filter":""} fade-up" onclick="filterSection('pdf')" style="animation-delay:.08s">
+        <div class="stat-icon pdf">${ic("file",16)}</div>
+        <div class="stat-info"><div class="stat-num">${p}</div><div class="stat-label">PDFs</div></div>
+      </div>
+    </div>`;
+}
+
+function renderTeacherPanel(){
+  if(state.mode!=="teacher"){document.getElementById("teacher-panel-wrap").innerHTML="";return;}
+  const t=state.uploadType;
+  document.getElementById("teacher-panel-wrap").innerHTML=`
+    <div class="teacher-panel fade-up">
+      <div class="panel-header">
+        <div class="panel-title">Post new item</div>
+        <div class="panel-badge">TEACHER MODE</div>
+      </div>
+      <div class="type-pills">
+        <button class="pill notice ${t==="notice"?"active":""}" onclick="setType('notice')">${ic("bell",12)} Notice</button>
+        <button class="pill material ${t==="material"?"active":""}" onclick="setType('material')">${ic("book",12)} Material</button>
+        <button class="pill pdf ${t==="pdf"?"active":""}" onclick="setType('pdf')">${ic("file",12)} PDF</button>
+      </div>
+      <div class="form-row">
+        <input class="inp" type="text" placeholder="Title *" id="inp-title" value="${esc(state.uploadTitle)}" oninput="state.uploadTitle=this.value">
+        <input class="inp" type="text" placeholder="Description (optional)" id="inp-desc" value="${esc(state.uploadDesc)}" oninput="state.uploadDesc=this.value">
+      </div>
+      <label class="file-drop" for="file-inp">
+        <input id="file-inp" type="file" accept="${t==="pdf"?".pdf,application/pdf":"*"}" onchange="handleFile(event)">
+        ${state.uploadFile?`<div class="file-chosen-name">${ic("file",14)} ${esc(state.uploadFile.name)}</div>`:`<div class="file-drop-text">${ic("upload",14)} Attach a file — max 4 MB</div>`}
+      </label>
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="handleAdd()" ${state.uploading?"disabled":""}>${ic("plus",13)} ${state.uploading?"Uploading…":"Post"}</button>
+        <button class="btn btn-ghost" onclick="clearForm()">Clear</button>
+      </div>
+    </div>`;
+}
+
+function renderContent(){
+  let items=state.items;
+  if(state.filter!=="all")items=items.filter(i=>i.type===state.filter);
+  if(state.searchQ)items=items.filter(i=>i.title.toLowerCase().includes(state.searchQ)||(i.description||"").toLowerCase().includes(state.searchQ));
+  const groups={notice:[],material:[],pdf:[]};
+  items.forEach(i=>{if(groups[i.type])groups[i.type].push(i);});
+  const isT=state.mode==="teacher";
+  const showAll=state.filter==="all"&&!state.searchQ;
+  const typeLabels={notice:"Notices",material:"Materials",pdf:"PDFs"};
+  const typeIcons={notice:"bell",material:"book",pdf:"file"};
+
+  function cardHTML(item){
+    const tp=item.type;
+    return `<div class="card fade-up" data-id="${item.id}">
+      <div class="card-thumb ${tp}-t">
+        <div class="thumb-icon-wrap">${ic(typeIcons[tp],28)}</div>
+        <div class="thumb-badge badge-${tp}">${typeLabels[tp]}</div>
+      </div>
+      <div class="card-body">
+        <div class="card-title" title="${esc(item.title)}">${esc(item.title)}</div>
+        <div class="card-desc">${esc(item.description||"")}</div>
+        <div class="card-footer">
+          <div class="card-date">${item.date}</div>
+          <div class="card-actions">
+            ${item.fileData?`<button class="dl-btn" onclick="downloadFile('${item.id}')">${ic("download",11)}</button>`:""}
+            ${isT?`<button class="del-btn" onclick="handleDelete('${item.id}')">${ic("x",11)}</button>`:""}
+          </div>
+        </div>
+      </div>
+    </div>`;
+  }
+
+  let html="";
+  if(items.length===0){
+    html=`<div class="empty-state fade-up">${ic("file",32)}<div class="empty-text">Nothing here yet${state.searchQ?" — try a different search":""}</div></div>`;
+  } else if(showAll){
+    ["notice","material","pdf"].forEach(t=>{
+      if(!groups[t].length)return;
+      html+=`<div class="sec-label"><span class="sec-label-text">${typeLabels[t]}</span><div class="sec-label-line"></div><span class="sec-count">${groups[t].length}</span></div>
+        <div class="cards-grid">${groups[t].map(cardHTML).join("")}</div>`;
+    });
+  } else {
+    html=`<div class="cards-grid">${items.map(cardHTML).join("")}</div>`;
+  }
+  document.getElementById("content-wrap").innerHTML=html;
+  window._items={};state.items.forEach(i=>window._items[i.id]=i);
+}
+
+function renderLogout(){
+  if(state.mode!=="teacher"){document.getElementById("logout-wrap").innerHTML="";return;}
+  document.getElementById("logout-wrap").innerHTML=`
+    <div class="logout-row">
+      <span>Logged in as teacher</span>
+      <div style="display:flex;gap:7px">
+        <button class="btn btn-ghost" style="font-size:11px;padding:5px 12px" onclick="openChangeCode()">${ic("key",12)} Change code</button>
+        <button class="btn btn-ghost" style="font-size:11px;padding:5px 12px" onclick="logout()">${ic("logout",12)} Exit</button>
+      </div>
+    </div>
+    ${state.showChangeCode?`<div class="change-code-row">
+      <div><input class="inp" type="password" placeholder="New code (min 4 chars)" id="nci" value="${esc(state.newCode)}" oninput="state.newCode=this.value" style="width:200px">
+      ${state.newCodeError?`<div style="font-size:11px;color:var(--red-t);margin-top:4px">${state.newCodeError}</div>`:""}</div>
+      <button class="btn btn-primary" onclick="saveNewCode()" style="font-size:12px">Save</button>
+      <button class="btn btn-ghost" onclick="state.showChangeCode=false;renderLogout()" style="font-size:12px">Cancel</button>
+    </div>`:""}`;
+}
+
+function renderModal(){
+  if(!state.showLogin){document.getElementById("modal-wrap").innerHTML="";return;}
+  document.getElementById("modal-wrap").innerHTML=`
+    <div class="modal-overlay" onclick="closeModal(event)">
+      <div class="modal fade-up" onclick="event.stopPropagation()">
+        <div class="modal-title">Teacher access</div>
+        <div class="modal-sub">Enter your private code to enable teacher mode.</div>
+        <input class="inp" type="password" id="code-inp" placeholder="Access code" value="${esc(state.codeInput)}"
+          oninput="state.codeInput=this.value;state.loginError='';renderModal()"
+          onkeydown="if(event.key==='Enter')doLogin()" style="width:100%">
+        ${state.loginError?`<div class="modal-err">${state.loginError}</div>`:""}
+        <div class="modal-actions">
+          <button class="btn btn-primary" onclick="doLogin()">Unlock</button>
+          <button class="btn btn-ghost" onclick="state.showLogin=false;render()">Cancel</button>
+        </div>
+        <div class="modal-hint">Default code: <b>TEACH2024</b> — change it after your first login.</div>
+      </div>
+    </div>`;
+  setTimeout(()=>{const el=document.getElementById("code-inp");if(el)el.focus();},40);
+}
+
+function toggleLogin(){if(state.mode==="teacher")logout();else{state.showLogin=true;render();}}
+function doLogin(){if(state.codeInput===state.teacherCode){state.mode="teacher";state.showLogin=false;state.codeInput="";state.loginError="";}else{state.loginError="Incorrect code.";}render();}
+function logout(){state.mode="student";render();}
+function closeModal(e){if(e.target===e.currentTarget){state.showLogin=false;render();}}
+function setType(t){state.uploadType=t;state.uploadFile=null;renderTeacherPanel();}
+function handleFile(e){state.uploadFile=e.target.files[0]||null;renderTeacherPanel();}
+function clearForm(){state.uploadTitle="";state.uploadDesc="";state.uploadFile=null;renderTeacherPanel();}
+function openChangeCode(){state.showChangeCode=!state.showChangeCode;state.newCodeError="";renderLogout();}
+async function saveNewCode(){
+  const nc=state.newCode.trim();
+  if(nc.length<4){state.newCodeError="Min 4 characters";renderLogout();return;}
+  try{await fetch('/api/config',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({value:nc})});}catch(e){toast("Failed to save code");return;}
+  state.teacherCode=nc;state.newCode="";state.showChangeCode=false;state.newCodeError="";
+  toast("Code updated");renderLogout();
+}
+async function handleAdd(){
+  if(!state.uploadTitle.trim()){toast("Enter a title first");return;}
+  state.uploading=true;renderTeacherPanel();
+  let fd=null,fn=null;
+  if(state.uploadFile){
+    if(state.uploadFile.size>4000000){toast("File too large — max 4MB");state.uploading=false;renderTeacherPanel();return;}
+    try{fd=await fileToBase64(state.uploadFile);fn=state.uploadFile.name;}catch(e){toast("Could not read file");state.uploading=false;renderTeacherPanel();return;}
+  }
+  const item={id:Date.now().toString(),type:state.uploadType,title:state.uploadTitle.trim(),description:state.uploadDesc.trim(),
+    date:new Date().toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"}),fileData:fd,fileName:fn};
+  await saveItems([item,...state.items]);
+  state.uploadTitle="";state.uploadDesc="";state.uploadFile=null;state.uploading=false;
+  toast("Posted");render();
+}
+async function handleDelete(id){
+  if(!confirm("Remove this item?"))return;
+  await saveItems(state.items.filter(i=>i.id!==id));
+  toast("Removed");render();
+}
+function downloadFile(id){
+  const item=window._items[id];if(!item||!item.fileData)return;
+  const a=document.createElement("a");a.href=item.fileData;a.download=item.fileName||"file";a.click();
+}
+loadData();
+</script>
+</body>
+</html>
